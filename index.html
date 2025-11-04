@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Positioning Task</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the absolute positioning context */
+        body {
+            /* Use a height of 100vh to ensure the viewport is the positioning context */
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-teal': '#6ee7b7', /* Light teal color */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="relative p-8">
+
+    <h1 class="text-2xl font-bold mb-6 text-gray-800">Five Box Positioning</h1>
+
+    <!-- Container for the boxes. Since the body is relative, all children with absolute positioning will reference it. -->
+    <div class="w-full h-full">
+
+        <!-- Component for a single box -->
+        <!-- All boxes are 50x50px, absolutely positioned, rounded, and centered text -->
+        <div id="A" 
+             class="absolute w-[50px] h-[50px] bg-primary-teal border-2 border-gray-900 rounded-md shadow-lg flex items-center justify-center font-extrabold text-xl text-gray-900 z-10"
+             style="top: 200px; left: 200px;">
+             A
+        </div>
+
+        <!-- Box B (Top-Left) -->
+        <!-- Center at (225-30, 225-30) = (195, 195). Top-left at (195-25, 195-25) = (170, 170) -->
+        <div id="B"
+             class="absolute w-[50px] h-[50px] bg-primary-teal border-2 border-gray-900 rounded-md shadow-lg flex items-center justify-center font-extrabold text-xl text-gray-900"
+             style="top: 170px; left: 170px;">
+             B
+        </div>
+
+        <!-- Box C (Top-Right) -->
+        <!-- Center at (225+30, 225-30) = (255, 195). Top-left at (255-25, 195-25) = (230, 170) -->
+        <div id="C"
+             class="absolute w-[50px] h-[50px] bg-primary-teal border-2 border-gray-900 rounded-md shadow-lg flex items-center justify-center font-extrabold text-xl text-gray-900"
+             style="top: 170px; left: 230px;">
+             C
+        </div>
+
+        <!-- Box D (Bottom-Left) -->
+        <!-- Center at (225-30, 225+30) = (195, 255). Top-left at (195-25, 255-25) = (170, 230) -->
+        <div id="D"
+             class="absolute w-[50px] h-[50px] bg-primary-teal border-2 border-gray-900 rounded-md shadow-lg flex items-center justify-center font-extrabold text-xl text-gray-900"
+             style="top: 230px; left: 170px;">
+             D
+        </div>
+
+        <!-- Box E (Bottom-Right) -->
+        <!-- Center at (225+30, 225+30) = (255, 255). Top-left at (255-25, 255-25) = (230, 230) -->
+        <div id="E"
+             class="absolute w-[50px] h-[50px] bg-primary-teal border-2 border-gray-900 rounded-md shadow-lg flex items-center justify-center font-extrabold text-xl text-gray-900"
+             style="top: 230px; left: 230px;">
+             E
+        </div>
+    </div>
+
+    
+
+</body>
+</html>
